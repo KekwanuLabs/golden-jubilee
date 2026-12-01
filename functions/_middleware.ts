@@ -57,26 +57,40 @@ function loginPage(error = false): Response {
       font-style: italic;
       margin-bottom: 2rem;
     }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      text-align: left;
+      color: #ffe082;
+      font-size: 1rem;
+    }
     input[type="password"] {
       width: 100%;
       padding: 0.75rem 1rem;
       background: rgba(212,175,55,0.06);
-      border: 1px solid rgba(212,175,55,0.3);
+      border: 1px solid rgba(212,175,55,0.65);
       border-radius: 2px;
       color: #fdf6e3;
       font-family: "Cormorant Garamond", serif;
       font-size: 1.1rem;
       text-align: center;
       letter-spacing: 0.1em;
-      outline: none;
+      cursor: text;
+      caret-color: #ffe082;
       transition: border-color 0.2s, box-shadow 0.2s;
       margin-bottom: 1rem;
     }
-    input[type="password"]:focus {
-      border-color: rgba(212,175,55,0.7);
-      box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    input[type="password"]:hover {
+      border-color: #ffe082;
     }
-    input[type="password"]::placeholder { color: rgba(212,175,55,0.3); }
+    input[type="password"]:focus {
+      border-color: #ffe082;
+      outline: 2px solid #ffe082;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(212,175,55,0.2);
+    }
+    input[type="password"]::selection { background: #ffe082; color: #0d0900; }
+    input[type="password"]::placeholder { color: rgba(255,224,130,0.65); }
     button {
       width: 100%;
       padding: 0.75rem;
@@ -91,11 +105,21 @@ function loginPage(error = false): Response {
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-position 0.4s, box-shadow 0.2s;
+      transition: background-position 0.4s, box-shadow 0.2s, transform 0.2s, filter 0.2s;
     }
     button:hover {
       background-position: right center;
-      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212,175,55,0.6);
+    }
+    button:focus-visible {
+      outline: 2px solid #ffe082;
+      outline-offset: 4px;
+    }
+    button:active {
+      transform: translateY(1px);
+      box-shadow: none;
     }
     .error {
       margin-top: 1rem;
@@ -111,9 +135,10 @@ function loginPage(error = false): Response {
     <h1>Golden Jubilee 2026</h1>
     <p class="subtitle">Chief Engr & Lolo Cosmas U. Onwuneme</p>
     <form method="POST" action="${AUTH_PATH}">
-      <input type="password" name="password" placeholder="Enter password" autofocus autocomplete="current-password" />
+      <label for="site-password">Site password</label>
+      <input id="site-password" type="password" name="password" placeholder="Enter password" autofocus autocomplete="current-password" required />
       <button type="submit">Enter</button>
-      ${error ? '<p class="error">Incorrect password — please try again.</p>' : ''}
+      ${error ? '<p class="error" role="alert">Incorrect password — please try again.</p>' : ''}
     </form>
   </div>
 </body>
