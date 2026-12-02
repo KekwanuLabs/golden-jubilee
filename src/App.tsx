@@ -23,7 +23,7 @@ function InvitationDialog({ onClose }: { onClose: () => void }) {
     return () => { window.removeEventListener('keydown', onKeyDown); };
   }, [onClose]);
 
-  const invitationUrl = new URL('/images/gallery/invitation.jpg', window.location.origin).toString();
+  const invitationUrl = new URL('/images/gallery/invitation-f4ef429b.jpg', window.location.origin).toString();
   const shareText = 'Join us for the Golden Jubilee celebration of Chief Engr. and Lolo C. U. Onwuneme on Tuesday, 29th December 2026.';
   const shareInvitation = async () => {
     if (navigator.share) {
@@ -45,7 +45,7 @@ function InvitationDialog({ onClose }: { onClose: () => void }) {
     <motion.div role="dialog" aria-modal="true" aria-labelledby="invitation-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }} className="fixed inset-0 z-[70] bg-[#1a1000]/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-8" onClick={onClose}>
       <motion.div initial={{ opacity: 0, y: 24, scale: 0.92, rotateX: 3 }} animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} exit={{ opacity: 0, y: 16, scale: 0.95 }} transition={{ type: 'spring', stiffness: 280, damping: 24 }} className="relative max-w-3xl w-full max-h-[92vh] rounded-2xl p-2 md:p-3 bg-gradient-to-br from-[#ffe082] via-[#d4af37] to-[#8b6914] shadow-[0_24px_90px_rgba(0,0,0,0.55)]" onClick={event => event.stopPropagation()}>
         <div className="relative rounded-xl overflow-hidden bg-[#fdf6e3] p-2 md:p-4">
-          <img src="/images/gallery/invitation.jpg" alt="Golden Jubilee invitation" className="relative mx-auto max-h-[84vh] w-auto max-w-full object-contain rounded-lg shadow-lg" />
+          <img src="/images/gallery/invitation-f4ef429b.jpg" alt="Golden Jubilee invitation" className="relative mx-auto max-h-[84vh] w-auto max-w-full object-contain rounded-lg shadow-lg" />
           <div className="absolute top-4 right-4 flex gap-2">
             <button type="button" aria-label="Share invitation" onClick={() => setShareOpen(open => !open)} className="w-10 h-10 rounded-full bg-[#2d1f00]/85 text-amber-100 border border-amber-300/40 flex items-center justify-center hover:bg-[#2d1f00] transition-colors" title="Share invitation"><Share2 className="w-4 h-4" /></button>
             <button type="button" aria-label="Close invitation" onClick={onClose} className="w-10 h-10 rounded-full bg-[#2d1f00]/85 text-amber-100 border border-amber-300/40 flex items-center justify-center hover:bg-[#2d1f00] transition-colors"><X className="w-5 h-5" /></button>
