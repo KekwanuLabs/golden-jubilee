@@ -130,7 +130,7 @@ export default function EventSection() {
           <VenueCard
             icon={Church}
             iconBg="radial-gradient(circle, #1a1200 0%, #2d1f00 100%)"
-            time="8:00 AM"
+            time="10:00 AM"
             title="Thanksgiving Mass"
             subtitle="A Mass of Gratitude to God"
             address={[
@@ -145,7 +145,7 @@ export default function EventSection() {
           <VenueCard
             icon={Tent}
             iconBg="radial-gradient(circle, #1a1200 0%, #2d1f00 100%)"
-            time="12:00 PM"
+            time="1:00 PM"
             title="Reception"
             subtitle="Grand Celebration Banquet"
             address={[

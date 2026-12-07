@@ -195,7 +195,7 @@ const BOKEH_ORBS = [
 ];
 
 export default function Hero({ onScrollToEvent }: HeroProps) {
-  const target = useMemo(() => new Date('2026-12-29T08:00:00'), []);
+  const target = useMemo(() => new Date('2026-12-29T10:00:00+01:00'), []);
   const timeLeft = useCountdown(target);
 
   return (
